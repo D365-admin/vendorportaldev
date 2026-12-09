@@ -169,7 +169,7 @@ def fetch_vendor_expired_rfqs(vendor_account: str):
                     330,
                     C.EXPIRYDATETIME
                 ) AS DATE
-            ) <= CAST(GETDATE() AS DATE)
+            ) < CAST(GETDATE() AS DATE)
 
         AND EXISTS (
             SELECT 1
@@ -242,9 +242,16 @@ def fetch_vendor_expired_rfqs(vendor_account: str):
             latest_reply["SUBMISSIONSTATUS"] == 1
             and (latest_reply["DRAFTLINECOUNT"] or 0) > 0
         ):
-
             status = "Drafted"
             include_record = True
+        # elif (
+        #     latest_reply["SUBMISSIONSTATUS"] == 1
+        #     and (latest_reply["DRAFTLINECOUNT"] or 0) > 0
+        #     and latest_reply.get("BIDHEADERSTATUS") == 2
+        # ):
+
+        #     status = "Drafted"
+        #     include_record = True
 
         else:
 
