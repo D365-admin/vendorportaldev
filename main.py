@@ -20,13 +20,14 @@ from app.api.routes.dropdownrouter import router as dropdown
 from app.api.routes.rfq_expirylinerouter import router as rfq_expirylinerouter
 from app.api.routes.notification_router import router as notification_router
 from app.api.routes.po_pdfrouter import router as po_pdfrouter
+
 # RFQ Reply Scheduler
 from app.api.routes.rfq_reply import (
     router as rfq_replyrouter,
     start_scheduler,
     stop_scheduler
 )
-
+from app.api.routes.rfqattachemnt_router import router as rfq_attachment_router
 # Disable SSL warning
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -80,6 +81,7 @@ app.include_router(rfq_expirylinerouter)
 app.include_router(notification_router)
 app.include_router(rfq_replyrouter)
 app.include_router(po_pdfrouter)
+app.include_router(rfq_attachment_router)
 # ======================================
 # Startup / Shutdown Events
 # ======================================
@@ -106,6 +108,21 @@ def health():
         "service": "Vendor Portal API"
     }
 
+from app.core.d365_auth import router as d365_auth_router
+app.include_router(d365_auth_router)
+
+from app.api.routes.vendoronbaordingform_router import router as vendor_onboarding_router
+from app.api.routes.vendoronboardinglogin_router import router as vendor_onboarding_login_router
+from app.api.routes.vendoronboard_dropdown_router import router as vendor_onboarding_dropdown_router 
+from app.api.routes.attachment_router import router as vendor_onboarding_attachment_router  
+from app.api.routes.taxreg_router import router as taxreg_router
+from app.api.routes.termslastest_router import router as termlastest_router
+app.include_router(taxreg_router) 
+app.include_router(vendor_onboarding_router)
+app.include_router(vendor_onboarding_login_router)
+app.include_router(vendor_onboarding_dropdown_router)
+app.include_router(vendor_onboarding_attachment_router)
+app.include_router(termlastest_router)
 # from fastapi import FastAPI
 # from fastapi.middleware.cors import CORSMiddleware
 # from app.core.config import settings

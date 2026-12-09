@@ -19,12 +19,28 @@ class Settings(BaseSettings):
     VENDOR_DB_PASSWORD: str = ""
     DB_SCHEMA:str =""
 
-    
+    SECONDARY_DB_SERVER:   str = ""
+    SECONDARY_DB_NAME:     str = ""
+    SECONDARY_DB_NAME:     str = ""
+    SECONDARY_DB_USER:     str = ""
+    SECONDARY_DB_PASSWORD: str = ""
+    SECONDARY_DB_SCHEMA:str =""
+
+    POWERBI_CLIENT_ID: str = ""
+    POWERBI_CLIENT_SECRET: str = ""
+    POWERBI_WORKSPACE_ID: str  =""
+    POWERBI_TENANT_ID: str  =""
+    AAD_TENANT_ID: str=""
+    D365_CLIENT_ID: str=""
+    D365_CLIENT_SECRET: str=""
+    D365_RESOURCE: str=""
+
     # ── JWT ──────────────────────────────────────────────────
     JWT_SECRET_KEY: str = "change-this-in-production"
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 480
-
+    OTP_EXPIRE_MINUTES: int = 2  
+    OTP_MAX_ATTEMPTS :int =5  
     # ── HTTP ────────────────────────────────────────────────
     HTTP_TIMEOUT_SECONDS: int = 60
 

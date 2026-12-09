@@ -143,7 +143,20 @@ ORDER BY RL.LINENUM;
 
         ORDER BY ID DESC
     """
-
+    
+    attachment_query = f"""
+SELECT
+    SOURCERECID,
+    FILENAME,
+    FILEEXTENSION,
+    REFERENCEID,
+    REFERENCELINEID
+FROM {SCHEMA}.HIQ_VENDORPORTALDOCUMENT
+WHERE DOCUMENTTYPE = 3
+  AND REFERENCEID = ?
+"""
+    
+    
     # ========================================================
     # EXECUTE QUERIES
     # ========================================================
@@ -174,6 +187,41 @@ ORDER BY RL.LINENUM;
         # DRAFT
         cursor.execute(draft_query, (rfq_id, vendor_account))
         draft_row = cursor.fetchone()
+
+        cursor.execute(
+            attachment_query,
+            rfq_id
+        )
+
+        attachment_rows = cursor.fetchall()
+
+        attachment_cols = [c[0] for c in cursor.description]
+
+        attachments = [
+            dict(zip(attachment_cols, r))
+            for r in attachment_rows
+        ]
+        attachment_map = {}
+
+        for att in attachments:
+
+            line_no = int(att["REFERENCELINEID"])
+
+            attachment_map.setdefault(
+                line_no,
+                []
+            ).append({
+
+                "filename":
+                    att["FILENAME"],
+
+                "file_extension":
+                    att["FILEEXTENSION"],
+
+                "recid":
+                    att["SOURCERECID"]
+            })
+
 
     # ========================================================
     # PARSE DRAFT
@@ -221,9 +269,11 @@ ORDER BY RL.LINENUM;
         except Exception as e:
             print("Draft parse error:", e)
 
+        
     # ========================================================
     # BUILD ITEMS
-    # ========================================================
+    # ========================================================  
+
     items = []
 
     for item in lines:
@@ -315,7 +365,12 @@ ORDER BY RL.LINENUM;
                 ),
 
             "vendor_delivery_date":
-                formatted_vendor_date
+                formatted_vendor_date,
+            "files":
+            attachment_map.get(
+                line_number,
+                []
+            ),
         })
 
     # ========================================================
@@ -443,6 +498,7 @@ ORDER BY RL.LINENUM;
                 items
         }
     }
+
 
 # import json
 # from datetime import datetime
